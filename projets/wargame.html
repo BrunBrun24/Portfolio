@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Wargame | Paul Aubrun</title>
+<meta name="description" content="Un jeu de stratégie au tour par tour en C++ : le sujet du stage, le moteur, les difficultés et ce que Paul Aubrun y a appris.">
+<meta property="og:title" content="Universal Wargame | Paul Aubrun">
+<meta property="og:description" content="Un jeu de stratégie au tour par tour en C++ : le sujet du stage, le moteur, les difficultés et ce que Paul Aubrun y a appris.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100e2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1a4d'/%3E%3Cpath d='M5 26a11 11 0 0 1 22 0z' fill='%23ffe7b0'/%3E%3C/svg%3E">
+<script>
+try { var t = localStorage.getItem("theme"); } catch (e) {}
+document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="wargame">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="entete">
+  <a class="nom" href="../index.html">Paul Aubrun</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets" aria-current="true">Projets</a>
+    <a href="../index.html#parcours">Mon parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" aria-label="Changer de thème">
+    <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+    <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <span>Thème sombre</span>
+  </button>
+</div>
+
+<div class="ciel" data-cote="gauche">
+<main id="contenu">
+<header class="tete">
+  <h1 style="view-transition-name:wargame">Universal Wargame</h1>
+    <p class="chapeau">Un jeu de stratégie au tour par tour sur une carte hexagonale, avec son moteur et son interface.</p>
+  <dl class="faits">
+    <div><dt>Période</dt><dd>Mars à juin 2026</dd></div>
+    <div><dt>Cadre</dt><dd>Stage de licence 3, Université d'Angers, encadré par Igor Stéphan</dd></div>
+    <div><dt>Équipe</dt><dd>En binôme avec <a href="https://github.com/Ulfangur">Teddy</a></dd></div>
+    <div><dt>Outils</dt><dd>C++, Qt 6, OpenGL, UML</dd></div>
+    <div><dt>Liens</dt><dd><a href="https://github.com/BrunBrun24/Wargame">Code source</a><br><a href="https://github.com/BrunBrun24/Wargame/blob/HEAD/docs/internship_report.pdf">Rapport de stage</a><br><a href="https://github.com/BrunBrun24/Wargame/blob/HEAD/docs/defense.pdf">Soutenance</a></dd></div>
+  </dl>
+  <i class="etoile" data-arret></i>
+</header>
+<div class="histoire feuille">
+<div class="recit">
+  <section class="probleme">
+    <i class="borne"></i>
+    <h2>Le problème de départ</h2>
+    <div class="corps">
+    <p>Comment écrire un moteur assez général pour accueillir la plupart des jeux de guerre, et pas seulement le nôtre ?</p>
+    <p>Le sujet demandait des briques simples (se déplacer, combattre, se ravitailler) et un module tactique sur un terrain hexagonal. Pour avoir des règles concrètes à tester, nous nous sommes inspirés de <i>Civilization IV</i>.</p>
+    </div>
+  </section>
+  <section class="large">
+    <i class="borne"></i>
+    <h2>Essayez la carte</h2>
+    <div class="corps">
+    <p>Cette carte suit les règles de notre jeu, réécrites en JavaScript. Cliquez sur une case de départ puis sur une case d'arrivée.</p>
+    <div class="demo">
+      <canvas id="carte" role="img" aria-label="Carte hexagonale générée aléatoirement, avec le chemin le moins coûteux entre deux cases"></canvas>
+      <div class="legende"><p id="carte-info" aria-live="polite">Cliquez sur deux cases de terre.</p><button type="button" id="nouvelle-carte">Nouvelle carte</button></div>
+    </div>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Comment nous avons travaillé</h2>
+    <div class="corps">
+    <p>Nous avons commencé par les diagrammes UML, avant d'écrire la moindre ligne. Puis trois semaines pour le moteur, trois pour l'interface et deux pour les tests et les corrections, avec un point chaque lundi.</p>
+    <figure><img src="../assets/wargame-uml.webp" width="867" height="737" loading="lazy" alt="Diagramme de classes UML du moteur de jeu"><figcaption>Le diagramme de classes du moteur, extrait du rapport</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Ce que contient le jeu</h2>
+    <div class="corps">
+    <h3>Une carte générée</h3>
+    <p>Des graines de terre se propagent jusqu'à former des continents. La latitude fixe le climat, puis viennent le relief, la végétation et les ressources, réparties pour ne désavantager personne.</p>
+    <figure><img src="../assets/wargame.webp" width="994" height="832" loading="lazy" alt="Continent hexagonal du jeu, avec plaines, côtes, villes et ressources"><figcaption>Une carte générée par la version C++</figcaption></figure>
+    <h3>Des unités et des combats</h3>
+    <p>Les unités terrestres, maritimes et aériennes partagent une même base et ajoutent leurs particularités. L'issue d'un combat dépend de la force, de la santé, du terrain et des avantages entre types d'unités.</p>
+    <h3>Des villes et une économie</h3>
+    <p>Les villes produisent, s'étendent et font avancer la recherche. Les ouvriers aménagent le terrain, tour après tour.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Les difficultés et nos choix</h2>
+    <div class="corps">
+    <h3>Trouver le bon chemin</h3>
+    <p>Nos premières idées, essayer tous les chemins ou parcourir en profondeur, ne garantissaient pas le trajet le plus court. Nous avons adopté l'algorithme de Dijkstra, qui tient compte du coût de chaque terrain, des montagnes et des unités ennemies.</p>
+    <h3>Mesurer des distances en hexagones</h3>
+    <p>Une case a six voisines, et leur position change une ligne sur deux. Nous stockons la carte dans un tableau classique et convertissons les coordonnées sur trois axes pour calculer une distance.</p>
+    <h3>Gérer la mémoire</h3>
+    <p>Une unité connaît son joueur, et le joueur connaît ses unités. Pour éviter que ces liens croisés empêchent la libération de la mémoire, chaque classe crée et détruit elle-même ce qu'elle possède.</p>
+    <h3>Choisir le bon outil graphique</h3>
+    <p>Nous étions partis sur une version récente d'OpenGL, trop lourde pour notre besoin. Sur le conseil de notre encadrant, nous sommes revenus à une version plus simple, et l'interface a enfin avancé.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Résultat et limites</h2>
+    <div class="corps">
+    <p>Le jeu fonctionne et nous l'avons présenté en soutenance. Avec plus de temps, nous aurions ajouté un brouillard de guerre, un zoom et des images à la place des couleurs. Le panneau des unités bloque aussi les clics sur la carte située derrière lui, ce qu'il faudrait corriger.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Ce que ce projet m'a apporté</h2>
+    <div class="corps">
+    <dl class="acquis">
+      <div><dt>Le C++ sur un vrai projet</dt><dd>Héritage, polymorphisme et gestion manuelle de la mémoire, avec leurs conséquences concrètes.</dd></div>
+      <div><dt>Concevoir avant de coder</dt><dd>Les diagrammes UML nous ont permis de répartir le travail et de séparer les règles du jeu de l'affichage.</dd></div>
+      <div><dt>Choisir un algorithme</dt><dd>Comprendre pourquoi une solution simple ne suffit pas, et savoir justifier la suivante.</dd></div>
+      <div><dt>Travailler et rendre compte</dt><dd>Points hebdomadaires, dépôt partagé, rapport technique et soutenance.</dd></div>
+    </dl>
+    </div>
+  </section>
+</div>
+</div>
+<nav class="escales" aria-label="Autres projets"><a href="turtl.html"><span>Projet précédent</span><strong>Turtl</strong></a><a href="insightbank.html"><span>Projet suivant</span><strong>InsightBank web et Android</strong></a></nav>
+</main>
+
+<footer class="arrivee" id="contact">
+  <div class="astre">
+    <i class="depart" data-arret></i>
+    <h2>Une alternance à me proposer ?</h2>
+    <p>Je suis disponible immédiatement, partout en France, jusqu'en septembre 2028.</p>
+    <a class="bouton" href="mailto:aubrunpaul49@gmail.com">M'écrire</a>
+    <p class="liens"><a href="mailto:aubrunpaul49@gmail.com">aubrunpaul49@gmail.com</a><a href="https://www.linkedin.com/in/paul-aubrun-b2a3153b6">LinkedIn</a><a href="https://github.com/BrunBrun24">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<script src="../theme.js"></script>
+<script src="../carte.js"></script>
+<script src="../agrandir.js"></script>
+<script src="../voyage.js"></script>
+</body>
+</html>

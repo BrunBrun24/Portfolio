@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Aubrun, alternance en cybersécurité</title>
+<meta name="description" content="Étudiant en master cybersécurité au Cnam d'Angers, Paul Aubrun cherche une alternance de deux ans. Ses projets : une application de finances personnelles, un moteur de jeu et un interpréteur.">
+<meta property="og:title" content="Paul Aubrun, alternance en cybersécurité">
+<meta property="og:description" content="Étudiant en master cybersécurité au Cnam d'Angers, Paul Aubrun cherche une alternance de deux ans. Ses projets : une application de finances personnelles, un moteur de jeu et un interpréteur.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100e2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1a4d'/%3E%3Cpath d='M5 26a11 11 0 0 1 22 0z' fill='%23ffe7b0'/%3E%3C/svg%3E">
+<script>
+try { var t = localStorage.getItem("theme"); } catch (e) {}
+document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="entete">
+  <a class="nom" href="index.html">Paul Aubrun</a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Mon parcours</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" aria-label="Changer de thème">
+    <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+    <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <span>Thème sombre</span>
+  </button>
+</div>
+
+<div class="ciel" data-cote="droite">
+<header class="hero">
+  <h1>Paul Aubrun</h1>
+  <p>Étudiant en master cybersécurité au Cnam d'Angers, je cherche une alternance de deux ans. Voici le chemin parcouru jusqu'ici.</p>
+  <nav aria-label="Projets"><a href="#insightbank">InsightBank web et Android</a><a href="#wargame">Universal Wargame</a><a href="#turtl">Turtl</a><a href="#opensource">InsightBank open source</a><a href="#cortex">Cortex Challenge</a><a href="#parcours">Mon parcours</a></nav>
+  <i class="depart" data-arret></i>
+</header>
+
+<main class="voyage" id="contenu">
+  <div id="projets" class="ancre"></div>
+
+  <section id="cortex" aria-labelledby="t-cortex">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><p class="quand">Printemps 2023, licence 1</p><h2 id="t-cortex" style="view-transition-name:cortex"><a href="projets/cortex.html">Cortex Challenge</a></h2><p class="accroche">Un joueur virtuel qui résout les énigmes d'un jeu de société le plus vite possible.</p></header>
+      <div class="vues"><div class="plein cortex-vue"><img src="assets/cortex.webp" width="1200" height="750" alt="Les épreuves de réflexion et du labyrinthe" loading="lazy"></div></div>
+      <div class="points">
+        <div><h3>Au départ</h3><p>Un humain voit la sortie d'un labyrinthe d'un coup d'œil. Un programme ne reçoit qu'un fichier de texte. Comment lui apprendre à résoudre huit types d'épreuves, sans savoir laquelle va tomber ?</p></div>
+        <div><h3>Ce que j'ai construit</h3><p>Le programme lit chaque carte, reconnaît l'épreuve et appelle la bonne méthode : explorer un labyrinthe, suivre un rayon de lumière de miroir en miroir, trouver les nombres qui donnent une somme.</p></div>
+        <div><h3>Le plus difficile</h3><p>Les grilles changent de taille, et certaines pièces sont tournées ou inversées. Il fallait donc s'adapter aux données, au lieu de viser les exemples du sujet.</p></div>
+        <div><h3>Ce que j'y ai appris</h3><ul><li>Mes premiers algorithmes utiles</li><li>Python et les données JSON</li><li>Git et le travail en binôme</li></ul></div>
+      </div>
+      <div class="suite"><p>Python, JSON</p><a class="bouton" href="projets/cortex.html" aria-label="Toute l'histoire du projet Cortex Challenge">Toute l'histoire du projet</a></div>
+    </div>
+  </section>
+  <section id="opensource" aria-labelledby="t-opensource">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><p class="quand">Depuis août 2024, projet personnel</p><h2 id="t-opensource" style="view-transition-name:opensource"><a href="projets/insightbank-open-source.html">InsightBank open source</a></h2><p class="accroche">Un tableau de bord pour ses comptes et ses placements, sans compte à créer ni serveur.</p></header>
+      <div class="vues"><div class="moitie"><img src="assets/insightbank.webp" width="1594" height="857" alt="Accueil de l'application de bureau" loading="lazy"></div><div class="moitie"><img src="assets/insightbank-configuration.webp" width="1594" height="857" alt="Page de configuration" loading="lazy"></div></div>
+      <div class="points">
+        <div><h3>Au départ</h3><p>Pour suivre mes finances, je devais choisir entre confier mes données à une application en ligne et tenir un fichier Excel compliqué.</p></div>
+        <div><h3>Ce que j'ai construit</h3><p>L'application lit les relevés de BNP Paribas et de Trade Republic, classe les opérations, puis produit des tableaux de bord interactifs et des classeurs Excel. Tout reste sur l'ordinateur.</p></div>
+        <div><h3>Le plus difficile</h3><p>Un versement augmente la valeur d'un portefeuille sans être un gain. J'ai dû retirer les achats et les ventes de chaque journée pour mesurer une vraie performance.</p></div>
+        <div><h3>Ce que j'y ai appris</h3><ul><li>Analyser des données avec pandas</li><li>Structurer un projet Python</li><li>Améliorer un outil dans la durée</li></ul></div>
+      </div>
+      <div class="suite"><p>Python, pandas, SQLite</p><a class="bouton" href="projets/insightbank-open-source.html" aria-label="Toute l'histoire du projet InsightBank open source">Toute l'histoire du projet</a></div>
+    </div>
+  </section>
+  <section id="turtl" aria-labelledby="t-turtl">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><p class="quand">Janvier et février 2026, licence 3</p><h2 id="t-turtl" style="view-transition-name:turtl"><a href="projets/turtl.html">Turtl</a></h2><p class="accroche">Un interpréteur pour un petit langage en français, qui déplace des tortues dans un jardin. Vous pouvez l'essayer sur sa page.</p></header>
+      <div class="vues"><div class="plein"><img src="assets/turtl.webp" width="1200" height="900" alt="Une tortue trace une spirale dans un jardin quadrillé" loading="lazy"></div></div>
+      <div class="points">
+        <div><h3>Au départ</h3><p>Pour un ordinateur, « avance 2 fois » n'est qu'une suite de caractères. Comment en faire une action ?</p></div>
+        <div><h3>Ce que j'ai construit</h3><p>Flex reconnaît les mots, Bison vérifie les phrases et construit un arbre, puis le programme parcourt cet arbre pour déplacer les tortues. Le langage a ses boucles, ses conditions et ses fonctions.</p></div>
+        <div><h3>Le plus difficile</h3><p>Une fonction doit être enregistrée sans être exécutée, puis recevoir ses propres arguments à chaque appel. Distinguer ce qui agit tout de suite de ce qui attend a été le vrai obstacle.</p></div>
+        <div><h3>Ce que j'y ai appris</h3><ul><li>Comprendre ce que fait un langage</li><li>Des outils exigeants : Flex et Bison</li><li>Le C++ moderne</li></ul></div>
+      </div>
+      <div class="suite"><p>C++17, Flex, Bison, Qt 6</p><a class="bouton" href="projets/turtl.html" aria-label="Toute l'histoire du projet Turtl">Toute l'histoire du projet</a></div>
+    </div>
+  </section>
+  <section id="wargame" aria-labelledby="t-wargame">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><p class="quand">Mars à juin 2026, stage de licence 3</p><h2 id="t-wargame" style="view-transition-name:wargame"><a href="projets/wargame.html">Universal Wargame</a></h2><p class="accroche">Un jeu de stratégie au tour par tour sur une carte hexagonale, avec son moteur et son interface.</p></header>
+      <div class="demo">
+        <canvas id="carte" role="img" aria-label="Carte hexagonale générée aléatoirement, avec le chemin le moins coûteux entre deux cases"></canvas>
+        <div class="legende"><p id="carte-info" aria-live="polite">Cliquez sur deux cases de terre.</p><button type="button" id="nouvelle-carte">Nouvelle carte</button></div>
+      </div>
+      <div class="points">
+        <div><h3>Au départ</h3><p>Comment écrire un moteur assez général pour accueillir la plupart des jeux de guerre, et pas seulement le nôtre ?</p></div>
+        <div><h3>Ce que j'ai construit</h3><p>Nous avons conçu le moteur en UML, puis programmé la carte générée, les unités, les combats, les villes et l'économie. L'interface affiche le tout avec Qt et OpenGL.</p></div>
+        <div><h3>Le plus difficile</h3><p>Nos premières idées ne garantissaient pas le chemin le plus court. L'algorithme de Dijkstra tient compte du coût de chaque terrain. Essayez-le sur la carte : cliquez sur deux cases.</p></div>
+        <div><h3>Ce que j'y ai appris</h3><ul><li>Le C++ sur un vrai projet</li><li>Concevoir avant de coder</li><li>Rédiger un rapport et soutenir</li></ul></div>
+      </div>
+      <div class="suite"><p>C++, Qt 6, OpenGL, UML</p><a class="bouton" href="projets/wargame.html" aria-label="Toute l'histoire du projet Universal Wargame">Toute l'histoire du projet</a></div>
+    </div>
+  </section>
+  <section id="insightbank" aria-labelledby="t-insightbank">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><p class="quand">Depuis novembre 2026, projet personnel</p><h2 id="t-insightbank" style="view-transition-name:insightbank"><a href="projets/insightbank.html">InsightBank web et Android</a></h2><p class="accroche">Voir où part son argent et ce que l'on possède, depuis son ordinateur ou son téléphone.</p></header>
+      <div class="vues"><div class="ecran"><img src="assets/ib-tableau.webp" width="1594" height="906" alt="Tableau de bord du site InsightBank" loading="lazy"></div><div class="tel"><img src="assets/insightbank-app-saisir.webp" width="480" height="960" alt="Saisie d'une dépense sur Android" loading="lazy"></div><div class="tel"><img src="assets/insightbank-app-mois.webp" width="480" height="960" alt="Dépenses du mois sur Android" loading="lazy"></div></div>
+      <div class="points">
+        <div><h3>Au départ</h3><p>Ma première version ne servait qu'à une personne, sur un seul ordinateur. Comment l'ouvrir à tout le monde, alors qu'elle contient ce que chacun a de plus privé ?</p></div>
+        <div><h3>Ce que j'ai construit</h3><p>On importe ses relevés et les dépenses se classent seules. Le site montre les budgets, les abonnements, les placements et le patrimoine. L'application Android sert à noter une dépense en quelques secondes, même sans réseau.</p></div>
+        <div><h3>Le plus difficile</h3><p>Un oubli dans le code ne doit jamais montrer les comptes d'une autre personne. Le code filtre chaque requête, et la base de données applique la même règle de son côté.</p></div>
+        <div><h3>Ce que j'y ai appris</h3><ul><li>Penser la sécurité dès le départ</li><li>Mener seul une application complète</li><li>Écrire une spécification avant de coder</li></ul></div>
+      </div>
+      <div class="suite"><p>Django, PostgreSQL, React, Android</p><a class="bouton" href="projets/insightbank.html" aria-label="Toute l'histoire du projet InsightBank web et Android">Toute l'histoire du projet</a></div>
+    </div>
+  </section>
+
+  <section id="parcours" aria-labelledby="t-parcours">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><h2 id="t-parcours">Mon parcours</h2><p class="accroche">Quatre ans de programmation à l'université, puis la cybersécurité.</p></header>
+      <ol class="etapes">
+        <!-- PARCOURS : ajouter ici les étapes les plus récentes, sur le même modèle -->
+        <li class="cours"><span class="date">2026 à 2028</span><div><h3>Master sécurité informatique, cybersécurité et cybermenaces</h3><p>Conservatoire national des arts et métiers (Cnam), Angers. En première année.</p></div></li>
+        <li><span class="date">Mars à juin 2026</span><div><h3>Stage de développement C++</h3><p>Université d'Angers, avec Igor Stéphan. Conception UML, moteur de jeu, interface OpenGL, rapport technique et soutenance.</p><p>Projet réalisé : <a href="projets/wargame.html">Universal Wargame</a></p></div></li>
+        <li><span class="date">2022 à 2026</span><div><h3>Licence informatique</h3><p>Université d'Angers. Programmation, algorithmes et graphes, bases de données, systèmes GNU/Linux, assembleur x86, chiffrement (HTTPS, SSH), compilation.</p><p>Projets réalisés : <a href="projets/cortex.html">Cortex Challenge</a> et <a href="projets/turtl.html">Turtl</a></p></div></li>
+        <li><span class="date">Avril et mai 2019</span><div><h3>Stage d'électricien</h3><p>David Danger, Angers. Câblage et pose d'équipements sur chantier, dans le respect des consignes de sécurité.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="competences" aria-labelledby="t-competences">
+    <i class="etoile" data-arret></i>
+    <div class="feuille">
+      <header class="annonce"><h2 id="t-competences">Compétences</h2></header>
+  <table>
+    <thead><tr><th scope="col">Ce que j'utilise</th><th scope="col">Où le voir</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Authentification forte, isolation des données</th><td><a href="projets/insightbank.html">InsightBank web</a></td></tr>
+      <tr><th scope="row">Docker, intégration continue</th><td><a href="projets/insightbank.html">InsightBank web</a></td></tr>
+      <tr><th scope="row">C++, Qt 6, OpenGL</th><td><a href="projets/wargame.html">Universal Wargame</a>, <a href="projets/turtl.html">Turtl</a></td></tr>
+      <tr><th scope="row">GNU/Linux, Bash, assembleur x86</th><td>Licence informatique</td></tr>
+      <tr><th scope="row">Chiffrement, HTTPS et SSH</th><td>Licence informatique</td></tr>
+      <tr><th scope="row">Python, pandas</th><td><a href="projets/insightbank.html">InsightBank web</a>, <a href="projets/insightbank-open-source.html">InsightBank open source</a>, <a href="projets/cortex.html">Cortex Challenge</a></td></tr>
+      <tr><th scope="row">Django, API REST</th><td><a href="projets/insightbank.html">InsightBank web</a></td></tr>
+      <tr><th scope="row">TypeScript, React, Android avec Capacitor</th><td><a href="projets/insightbank.html">InsightBank web</a></td></tr>
+      <tr><th scope="row">PostgreSQL, SQLite</th><td><a href="projets/insightbank.html">InsightBank web</a>, <a href="projets/insightbank-open-source.html">InsightBank open source</a></td></tr>
+      <tr><th scope="row">Java, PHP, Prolog</th><td>Licence informatique</td></tr>
+      <tr><th scope="row">Grammaires, Flex et Bison</th><td><a href="projets/turtl.html">Turtl</a></td></tr>
+      <tr><th scope="row">Git et travail en binôme</th><td><a href="projets/wargame.html">Universal Wargame</a>, <a href="projets/turtl.html">Turtl</a>, <a href="projets/cortex.html">Cortex Challenge</a></td></tr>
+    </tbody>
+  </table>
+      <div>
+  <h3 class="certifs">Certifications obtenues en 2026</h3>
+  <ul>
+    <li>Cisco Networking Academy : C++ Essentials 1 et 2, Python Essentials 1 et 2</li>
+    <li>Kaggle : Python, Pandas, Intro to SQL</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="arrivee" id="contact">
+  <div class="astre">
+    <i class="depart" data-arret></i>
+    <h2>Et maintenant,<br>votre entreprise ?</h2>
+    <p>Je veux travailler sur la sécurité des systèmes et des réseaux. Je suis disponible immédiatement.</p>
+    <dl>
+      <div><dt>Contrat</dt><dd>Apprentissage, jusqu'en septembre 2028</dd></div>
+      <div><dt>Rythme</dt><dd>3 semaines en entreprise, 2 semaines au Cnam</dd></div>
+      <div><dt>Domaines</dt><dd>Cybersécurité, réseaux, systèmes</dd></div>
+      <div><dt>Mobilité</dt><dd>Toute la France, permis B et véhicule</dd></div>
+    </dl>
+    <a class="bouton" href="mailto:aubrunpaul49@gmail.com">M'écrire</a>
+    <p class="liens"><a href="mailto:aubrunpaul49@gmail.com">aubrunpaul49@gmail.com</a><a href="https://www.linkedin.com/in/paul-aubrun-b2a3153b6">LinkedIn</a><a href="https://github.com/BrunBrun24">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<script src="theme.js"></script>
+<script src="carte.js"></script>
+<script src="voyage.js"></script>
+</body>
+</html>

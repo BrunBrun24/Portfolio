@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortex Challenge | Paul Aubrun</title>
+<meta name="description" content="Un joueur virtuel en Python qui résout huit types d'énigmes : le problème, les algorithmes et ce que Paul Aubrun y a appris.">
+<meta property="og:title" content="Cortex Challenge | Paul Aubrun">
+<meta property="og:description" content="Un joueur virtuel en Python qui résout huit types d'énigmes : le problème, les algorithmes et ce que Paul Aubrun y a appris.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100e2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1a4d'/%3E%3Cpath d='M5 26a11 11 0 0 1 22 0z' fill='%23ffe7b0'/%3E%3C/svg%3E">
+<script>
+try { var t = localStorage.getItem("theme"); } catch (e) {}
+document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="cortex">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="entete">
+  <a class="nom" href="../index.html">Paul Aubrun</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets" aria-current="true">Projets</a>
+    <a href="../index.html#parcours">Mon parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" aria-label="Changer de thème">
+    <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+    <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <span>Thème sombre</span>
+  </button>
+</div>
+
+<div class="ciel" data-cote="gauche">
+<main id="contenu">
+<header class="tete">
+  <h1 style="view-transition-name:cortex">Cortex Challenge</h1>
+    <p class="chapeau">Un joueur virtuel qui résout les énigmes d'un jeu de société le plus vite possible.</p>
+  <dl class="faits">
+    <div><dt>Période</dt><dd>Printemps 2023</dd></div>
+    <div><dt>Cadre</dt><dd>Projet de licence 1, Université d'Angers, encadré par Antoine Jamin</dd></div>
+    <div><dt>Équipe</dt><dd>En binôme avec Kevin Plecis</dd></div>
+    <div><dt>Outils</dt><dd>Python, JSON, HTML, CSS</dd></div>
+    <div><dt>Liens</dt><dd><a href="https://github.com/BrunBrun24/Cortex-Challenge">Code source</a></dd></div>
+  </dl>
+  <i class="etoile" data-arret></i>
+</header>
+<div class="histoire feuille">
+<div class="recit">
+  <section class="probleme">
+    <i class="borne"></i>
+    <h2>Le problème de départ</h2>
+    <div class="corps">
+    <p>Un humain voit la sortie d'un labyrinthe d'un coup d'œil. Un programme ne reçoit qu'un fichier de texte.</p>
+    <p>Il fallait écrire un joueur capable de résoudre huit types d'épreuves, sans savoir laquelle allait tomber. À la fin, les programmes des étudiants s'affrontaient : la bonne réponse ne suffisait pas, il fallait aussi être rapide.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Les épreuves</h2>
+    <div class="corps">
+    <p>Chaque carte arrive sous forme de données JSON. Le programme lit son type, puis appelle la bonne méthode.</p>
+    <figure class="duo"><img src="../assets/cortex-reflexion.webp" width="425" height="435" alt="Épreuve de réflexion : une lampe, trois miroirs et des sorties numérotées"><img src="../assets/cortex-labyrinthe.webp" width="445" height="440" alt="Épreuve du labyrinthe : des murs de briques et quatre sorties"><figcaption>La réflexion et le labyrinthe, images extraites du sujet</figcaption></figure>
+    <h3>Labyrinthe</h3>
+    <p>Trouver la bonne sortie parmi quatre. Le programme explore d'abord les cases qui semblent se rapprocher d'une sortie, selon le principe de l'algorithme A*.</p>
+    <h3>Réflexion</h3>
+    <p>Suivre un rayon de lumière. À chaque miroir, il change de direction, jusqu'à sortir de la grille.</p>
+    <h3>Calcul</h3>
+    <p>Trouver les nombres dont la somme donne le résultat, en essayant d'abord les combinaisons les plus courtes.</p>
+    <h3>Et cinq autres</h3>
+    <p>Repérer le mot écrit dans sa propre couleur, l'élément le plus rare, le nombre manquant, le doublon et la pièce qui correspond à un dessin.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Comment nous avons travaillé</h2>
+    <div class="corps">
+    <p>Nous travaillions à distance. Nous avons partagé les épreuves, avancé chacun de notre côté, puis relu et réuni notre code sur GitHub.</p>
+    <p>Nous avons aussi créé un petit site qui explique le sujet et compare nos différentes solutions à une même épreuve.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Les difficultés et nos choix</h2>
+    <div class="corps">
+    <h3>Des cartes de taille variable</h3>
+    <p>Les labyrinthes et les grilles changent de dimensions. Nos fonctions devaient donc s'adapter aux données, au lieu de viser les exemples du sujet.</p>
+    <h3>La pièce qui trompe</h3>
+    <p>Dans l'épreuve de raisonnement, la bonne pièce peut être décalée, retournée ou inversée. Nous testons ces transformations une à une jusqu'à trouver la correspondance.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Résultat</h2>
+    <div class="corps">
+    <p>Le joueur dispose d'une méthode pour chacune des huit épreuves, et un programme de test permet de le faire jouer sur un lot de cartes.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Ce que ce projet m'a apporté</h2>
+    <div class="corps">
+    <dl class="acquis">
+      <div><dt>Mes premiers algorithmes utiles</dt><dd>Parcourir une grille, chercher un chemin, comparer deux solutions à un même problème.</dd></div>
+      <div><dt>Python et les données</dt><dd>Dictionnaires, fichiers JSON et bibliothèque standard.</dd></div>
+      <div><dt>Git à deux</dt><dd>Un dépôt commun, des relectures croisées et des <i lang="en">pull requests</i>.</dd></div>
+      <div><dt>Partager le travail</dt><dd>Découper un projet pour avancer en parallèle, et se parler assez pour que les morceaux s'emboîtent.</dd></div>
+    </dl>
+    </div>
+  </section>
+</div>
+</div>
+<nav class="escales" aria-label="Autres projets"><a href="../index.html"><span>Retour à l'accueil</span><strong>Le début du chemin</strong></a><a href="insightbank-open-source.html"><span>Projet suivant</span><strong>InsightBank open source</strong></a></nav>
+</main>
+
+<footer class="arrivee" id="contact">
+  <div class="astre">
+    <i class="depart" data-arret></i>
+    <h2>Une alternance à me proposer ?</h2>
+    <p>Je suis disponible immédiatement, partout en France, jusqu'en septembre 2028.</p>
+    <a class="bouton" href="mailto:aubrunpaul49@gmail.com">M'écrire</a>
+    <p class="liens"><a href="mailto:aubrunpaul49@gmail.com">aubrunpaul49@gmail.com</a><a href="https://www.linkedin.com/in/paul-aubrun-b2a3153b6">LinkedIn</a><a href="https://github.com/BrunBrun24">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<script src="../theme.js"></script>
+<script src="../agrandir.js"></script>
+<script src="../voyage.js"></script>
+</body>
+</html>

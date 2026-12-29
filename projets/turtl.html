@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turtl | Paul Aubrun</title>
+<meta name="description" content="Un interpréteur de langage en C++ avec Flex et Bison, à essayer dans la page : le problème, le fonctionnement et ce que Paul Aubrun y a appris.">
+<meta property="og:title" content="Turtl | Paul Aubrun">
+<meta property="og:description" content="Un interpréteur de langage en C++ avec Flex et Bison, à essayer dans la page : le problème, le fonctionnement et ce que Paul Aubrun y a appris.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100e2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1a4d'/%3E%3Cpath d='M5 26a11 11 0 0 1 22 0z' fill='%23ffe7b0'/%3E%3C/svg%3E">
+<script>
+try { var t = localStorage.getItem("theme"); } catch (e) {}
+document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="turtl">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="entete">
+  <a class="nom" href="../index.html">Paul Aubrun</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets" aria-current="true">Projets</a>
+    <a href="../index.html#parcours">Mon parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" aria-label="Changer de thème">
+    <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+    <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <span>Thème sombre</span>
+  </button>
+</div>
+
+<div class="ciel" data-cote="gauche">
+<main id="contenu">
+<header class="tete">
+  <h1 style="view-transition-name:turtl">Turtl</h1>
+    <p class="chapeau">Un interpréteur pour un petit langage en français, qui déplace des tortues dans un jardin.</p>
+  <dl class="faits">
+    <div><dt>Période</dt><dd>Janvier et février 2026</dd></div>
+    <div><dt>Cadre</dt><dd>Projet de licence 3, Université d'Angers</dd></div>
+    <div><dt>Équipe</dt><dd>En binôme avec <a href="https://github.com/Ulfangur">Teddy</a></dd></div>
+    <div><dt>Outils</dt><dd>C++17, Flex, Bison, Qt 6</dd></div>
+    <div><dt>Liens</dt><dd><a href="https://github.com/BrunBrun24/Projet-Turtl">Code source</a></dd></div>
+  </dl>
+  <i class="etoile" data-arret></i>
+</header>
+<div class="histoire feuille">
+<div class="recit">
+  <section class="probleme">
+    <i class="borne"></i>
+    <h2>Le problème de départ</h2>
+    <div class="corps">
+    <p>Pour un ordinateur, « avance 2 fois » n'est qu'une suite de caractères. Comment en faire une action ?</p>
+    <p>Le projet demandait de reconnaître un langage complet, avec ses boucles, ses conditions et ses fonctions, puis de l'exécuter dans un jardin parsemé de murs.</p>
+    </div>
+  </section>
+  <section class="large">
+    <i class="borne"></i>
+    <h2>Essayez le langage</h2>
+    <div class="corps">
+    <p>Choisissez un exemple, modifiez-le et lancez-le. En cas d'erreur, l'interpréteur indique la ligne à corriger.</p>
+    <div class="atelier">
+      <div class="editeur">
+        <div class="barre"><label for="exemple">Exemple</label><select id="exemple"></select><button type="button" id="executer">Exécuter</button></div>
+        <textarea id="programme" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Programme Turtl"></textarea>
+        <p id="sortie" role="status"></p>
+      </div>
+      <canvas id="jardin" role="img" aria-label="Jardin quadrillé où la tortue se déplace"></canvas>
+    </div>
+    <p class="note">Interpréteur réécrit en JavaScript pour cette page. Il couvre l'essentiel du langage d'origine.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Comment ça marche</h2>
+    <div class="corps">
+    <h3>Reconnaître les mots</h3>
+    <p>Flex découpe le texte en éléments connus : <i>avance</i>, un nombre, <i>tant que</i>, une couleur.</p>
+    <h3>Comprendre les phrases</h3>
+    <p>Bison vérifie que ces éléments suivent la grammaire du langage, puis construit un arbre. Une boucle y devient un nœud qui contient ses propres instructions.</p>
+    <h3>Exécuter</h3>
+    <p>Le programme parcourt l'arbre et déplace les tortues dans une fenêtre Qt.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Les difficultés et nos choix</h2>
+    <div class="corps">
+    <h3>Exécuter maintenant ou plus tard</h3>
+    <p>Certaines lignes agissent tout de suite, comme le choix du jardin. D'autres, comme le contenu d'une fonction, doivent être gardées pour plus tard. Distinguer les deux dans la grammaire a été notre premier vrai obstacle.</p>
+    <h3>Donner ses arguments à chaque fonction</h3>
+    <p>Une fonction est enregistrée sans être exécutée. À chaque appel, elle reçoit son propre espace pour ses arguments, afin de ne pas modifier ceux d'une autre.</p>
+    <h3>Avancer exemple par exemple</h3>
+    <p>Le sujet fournissait neuf programmes de difficulté croissante. Nous les avons pris dans l'ordre, ce qui nous a donné un objectif clair à chaque étape.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Résultat et limites</h2>
+    <div class="corps">
+    <p>L'interpréteur gère les déplacements, les calculs, les conditions, les boucles et les fonctions, avec une ou plusieurs tortues. La boucle <i>tant que</i> garde un défaut dans certains cas, notamment sur le quatrième exemple du sujet : la condition n'y est pas toujours réévaluée au bon moment.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Ce que ce projet m'a apporté</h2>
+    <div class="corps">
+    <dl class="acquis">
+      <div><dt>Comprendre ce que fait un langage</dt><dd>Grammaire, arbre syntaxique, exécution : les étapes que suit aussi un compilateur.</dd></div>
+      <div><dt>Maîtriser des outils exigeants</dt><dd>Flex et Bison demandent de la précision, et leurs erreurs apprennent à chercher méthodiquement.</dd></div>
+      <div><dt>Utiliser le C++ moderne</dt><dd>Pointeurs partagés et classes spécialisées pour représenter chaque sorte d'instruction.</dd></div>
+      <div><dt>Progresser par étapes</dt><dd>Partir d'un petit cas qui marche, puis l'étendre sans casser le reste.</dd></div>
+    </dl>
+    </div>
+  </section>
+</div>
+</div>
+<nav class="escales" aria-label="Autres projets"><a href="insightbank-open-source.html"><span>Projet précédent</span><strong>InsightBank open source</strong></a><a href="wargame.html"><span>Projet suivant</span><strong>Universal Wargame</strong></a></nav>
+</main>
+
+<footer class="arrivee" id="contact">
+  <div class="astre">
+    <i class="depart" data-arret></i>
+    <h2>Une alternance à me proposer ?</h2>
+    <p>Je suis disponible immédiatement, partout en France, jusqu'en septembre 2028.</p>
+    <a class="bouton" href="mailto:aubrunpaul49@gmail.com">M'écrire</a>
+    <p class="liens"><a href="mailto:aubrunpaul49@gmail.com">aubrunpaul49@gmail.com</a><a href="https://www.linkedin.com/in/paul-aubrun-b2a3153b6">LinkedIn</a><a href="https://github.com/BrunBrun24">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<script src="../theme.js"></script>
+<script src="../turtl.js"></script>
+<script src="../agrandir.js"></script>
+<script src="../voyage.js"></script>
+</body>
+</html>

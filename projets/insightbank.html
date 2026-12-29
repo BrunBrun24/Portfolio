@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightBank, sur le web et Android | Paul Aubrun</title>
+<meta name="description" content="Une application de finances personnelles sur le web et Android : le problème de départ, les choix techniques, la sécurité et ce que Paul Aubrun y a appris.">
+<meta property="og:title" content="InsightBank, sur le web et Android | Paul Aubrun">
+<meta property="og:description" content="Une application de finances personnelles sur le web et Android : le problème de départ, les choix techniques, la sécurité et ce que Paul Aubrun y a appris.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#100e2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1a4d'/%3E%3Cpath d='M5 26a11 11 0 0 1 22 0z' fill='%23ffe7b0'/%3E%3C/svg%3E">
+<script>
+try { var t = localStorage.getItem("theme"); } catch (e) {}
+document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="insightbank">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="entete">
+  <a class="nom" href="../index.html">Paul Aubrun</a>
+  <nav aria-label="Navigation principale">
+    <a href="../index.html#projets" aria-current="true">Projets</a>
+    <a href="../index.html#parcours">Mon parcours</a>
+    <a href="../index.html#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="theme" aria-label="Changer de thème">
+    <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+    <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <span>Thème sombre</span>
+  </button>
+</div>
+
+<div class="ciel" data-cote="gauche">
+<main id="contenu">
+<header class="tete">
+  <h1 style="view-transition-name:insightbank">InsightBank, sur le web et Android</h1>
+    <p class="chapeau">Voir où part son argent et ce que l'on possède, depuis son ordinateur ou son téléphone.</p>
+  <dl class="faits">
+    <div><dt>Période</dt><dd>Depuis novembre 2026</dd></div>
+    <div><dt>Équipe</dt><dd>Seul</dd></div>
+    <div><dt>État</dt><dd>Bientôt en ligne, code non public</dd></div>
+    <div><dt>Outils</dt><dd>Python, Django, PostgreSQL, React, TypeScript, Capacitor, Docker</dd></div>
+  </dl>
+  <i class="etoile" data-arret></i>
+</header>
+<div class="histoire feuille">
+<figure class="grande"><img src="../assets/insightbank-android.webp" width="1180" height="740" alt="Trois écrans de l'application Android : la semaine, le mois et le patrimoine"><figcaption>Captures réalisées avec des données de démonstration</figcaption></figure>
+<div class="recit">
+  <section class="probleme">
+    <i class="borne"></i>
+    <h2>Le problème de départ</h2>
+    <div class="corps">
+    <p>Ma première version d'InsightBank fonctionnait bien, mais pour une seule personne, sur un seul ordinateur.</p>
+    <p>Il fallait installer Python, exporter ses relevés à la main et revenir devant son écran pour savoir où l'on en était. Impossible de noter un achat en sortant de la boulangerie, ni de partager l'outil avec quelqu'un qui ne programme pas.</p>
+    <p>La question est donc devenue : comment ouvrir cet outil à tout le monde, alors qu'il contient ce que chacun a de plus privé, ses comptes bancaires ?</p>
+    </div>
+  </section>
+  <section class="large">
+    <i class="borne"></i>
+    <h2>Le site, écran par écran</h2>
+    <div class="corps">
+    <p>Le site sert à comprendre. Voici le chemin d'un relevé bancaire, de son import jusqu'à la vue d'ensemble. Cliquez sur une image pour l'agrandir.</p>
+    <figure><img class="principale" src="../assets/ib-tableau.webp" width="1594" height="906" alt="Tableau de bord : revenus, dépenses, solde, évolution par mois et répartition par catégorie"><figcaption>Le tableau de bord. Toutes les données de ces captures sont fictives.</figcaption></figure>
+    <div class="visite">
+      <div><figure><img src="../assets/ib-operations.webp" width="1594" height="906" loading="lazy" alt="Liste des opérations avec filtres, catégories et montants"></figure><h3>Retrouver chaque opération</h3><p>Les relevés importés se rejoignent dans une seule liste, avec des filtres par compte, catégorie, étiquette ou date. Une dépense peut être partagée entre plusieurs catégories et recevoir une pièce jointe.</p></div>
+      <div><figure><img src="../assets/ib-regles.webp" width="1594" height="906" loading="lazy" alt="Règles automatiques suggérées à partir des classements"></figure><h3>Apprendre des habitudes</h3><p>Quand on classe deux fois le même libellé dans la même catégorie, le site propose d'en faire une règle. Les choix faits à la main ne sont jamais écrasés.</p></div>
+      <div><figure><img src="../assets/ib-budgets.webp" width="1594" height="906" loading="lazy" alt="Quatre budgets, dont un dépassé"></figure><h3>Tenir ses budgets</h3><p>Chaque catégorie peut avoir un plafond mensuel. La barre change de couleur à l'approche de la limite, puis au dépassement.</p></div>
+      <div><figure><img src="../assets/ib-recurrents.webp" width="1594" height="906" loading="lazy" alt="Dépenses récurrentes avec leur prochaine date"></figure><h3>Repérer les abonnements</h3><p>Le site détecte ce qui revient chaque mois, additionne le coût sur l'année et annonce la prochaine échéance.</p></div>
+      <div><figure><img src="../assets/ib-flux.webp" width="1255" height="705" loading="lazy" alt="Diagramme de flux, du salaire vers les catégories de dépenses et l'épargne"></figure><h3>Voir où va l'argent</h3><p>Ce diagramme part des revenus et suit chaque euro jusqu'à une dépense ou à l'épargne.</p></div>
+      <div><figure><img src="../assets/ib-patrimoine.webp" width="1255" height="1225" loading="lazy" alt="Patrimoine : montant, répartition et évolution depuis 2018"></figure><h3>Mesurer son patrimoine</h3><p>Comptes, livrets et placements sont réunis. On distingue ce que l'on a versé de ce que l'on a gagné, et ce qui est disponible de ce qui est bloqué.</p></div>
+      <div><figure><img src="../assets/ib-placement.webp" width="1255" height="1085" loading="lazy" alt="Détail d'un PEA : valeur, plus-value, plafond et lignes"></figure><h3>Suivre un placement</h3><p>Pour un PEA, on voit le plafond restant, chaque titre avec son prix de revient, et une estimation de l'impôt en cas de retrait.</p></div>
+      <div><figure><img src="../assets/ib-rapports.webp" width="1594" height="906" loading="lazy" alt="Création d'un rapport : type, période et comptes inclus"></figure><h3>Sortir un rapport</h3><p>Quatre modèles de rapport, en PDF ou en Excel. Les deux formats utilisent les mêmes calculs, pour ne jamais se contredire.</p></div>
+      <div><figure><img src="../assets/ib-securite.webp" width="1594" height="906" loading="lazy" alt="Paramètres de sécurité : double authentification et clés d'accès"></figure><h3>Protéger son compte</h3><p>Double authentification, connexion par empreinte ou visage, et liste des appareils connectés. Une session se ferme seule après trois jours sans visite.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>L'application Android</h2>
+    <div class="corps">
+    <p>L'application a un seul but : noter une dépense en quelques secondes. On tape le montant, on choisit la catégorie, et c'est enregistré. On peut ajouter une note ou la photo du ticket.</p>
+    <p>Sans réseau, la saisie attend sur le téléphone et part au retour de la connexion. L'application se verrouille par empreinte et prévient quand un budget est dépassé.</p>
+    <figure class="telephones">
+      <div><img src="../assets/insightbank-app-saisir.webp" width="480" height="960" loading="lazy" alt="Saisie d'une dépense au pavé numérique"><p class="note">La saisie</p></div>
+      <div><img src="../assets/insightbank-app-mois.webp" width="480" height="960" loading="lazy" alt="Dépenses du mois en anneau"><p class="note">Le mois</p></div>
+      <div><img src="../assets/insightbank-app-patrimoine.webp" width="480" height="960" loading="lazy" alt="Évolution du patrimoine"><p class="note">Le patrimoine</p></div>
+      <div><img src="../assets/insightbank-app-placements.webp" width="480" height="960" loading="lazy" alt="Placements : valeur et répartition"><p class="note">Les placements</p></div>
+    </figure>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Comment je l'ai construite</h2>
+    <div class="corps">
+    <p>Chaque fonctionnalité commence par une spécification écrite : à qui elle sert, comment vérifier qu'elle marche, ce que l'on écarte et pourquoi. Je développe ensuite par petites étapes utilisables.</p>
+    <p>À chaque modification, les tests, la vérification du code et le contrôle des dépendances se lancent automatiquement.</p>
+    <h3>Les choix techniques</h3>
+    <table class="choix">
+      <thead><tr><th scope="col">Choix</th><th scope="col">Raison</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Django et PostgreSQL</th><td>Un socle éprouvé, et une base capable d'appliquer elle-même les règles d'accès.</td></tr>
+      <tr><th scope="row">React et TypeScript</th><td>Des graphiques interactifs, et des erreurs détectées avant l'exécution.</td></tr>
+      <tr><th scope="row">Capacitor pour Android</th><td>L'application réutilise le code du site. React Native aurait demandé de refaire tous les écrans.</td></tr>
+      <tr><th scope="row">Des composants reconnus pour la connexion et le paiement</th><td>Sur ces sujets sensibles, mieux vaut du code largement vérifié que le mien.</td></tr>
+      <tr><th scope="row">Docker</th><td>Le même environnement sur mon ordinateur et sur le serveur.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Les difficultés et mes choix</h2>
+    <div class="corps">
+    <h3>Protéger les données de chacun</h3>
+    <p>Un simple oubli dans le code ne doit jamais montrer les comptes d'une autre personne. Le code filtre donc chaque requête, et PostgreSQL applique la même règle de son côté. Un test vérifie toutes les routes de l'API, et il échoue si j'en ajoute une sans la couvrir.</p>
+    <p>S'y ajoutent des mots de passe hachés avec Argon2, la double authentification, les clés d'accès, des journaux sans aucun montant et des sauvegardes chiffrées.</p>
+    <h3>Ne jamais afficher un chiffre faux</h3>
+    <p>Les nombres à virgule de l'ordinateur font de petites erreurs d'arrondi. Les montants restent donc en décimal exact, de la base jusqu'à l'écran, et deux devises ne s'additionnent jamais sans conversion.</p>
+    <h3>Éviter les doublons</h3>
+    <p>Deux relevés se chevauchent souvent. Chaque opération reçoit une empreinte, ce qui permet de réimporter un fichier sans rien compter deux fois. Une dépense notée sur le téléphone peut aussi être fusionnée avec la ligne de la banque.</p>
+    <h3>Classer sans envoyer les données ailleurs</h3>
+    <p>Le classement automatique tourne sur le serveur d'InsightBank, sans service extérieur. L'application propose, l'utilisateur décide. Fin décembre 2026, sur mon jeu de 73 libellés de test, elle en classait 60, tous correctement, et laissait les autres sans réponse.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Où en est le projet</h2>
+    <div class="corps">
+    <p>L'application est développée et testée : plus de 2 200 tests automatisés, qui couvrent environ 96 % du code serveur et 91 % de l'interface. Il me reste à la mettre en ligne et à la publier sur Google Play. Une version iPhone est prévue ensuite.</p>
+    </div>
+  </section>
+  <section>
+    <i class="borne"></i>
+    <h2>Ce que ce projet m'a apporté</h2>
+    <div class="corps">
+    <dl class="acquis">
+      <div><dt>Penser la sécurité dès le départ</dt><dd>Isolation des utilisateurs, authentification forte, chiffrement des sauvegardes, contrôle des dépendances : des sujets de mon master, appliqués à un vrai projet.</dd></div>
+      <div><dt>Mener une application complète, seul</dt><dd>Base de données, API, interface, application mobile, intégration continue et préparation du serveur.</dd></div>
+      <div><dt>Écrire avant de coder</dt><dd>Une spécification claire évite de construire la mauvaise chose, et aide à dire non à une idée.</dd></div>
+      <div><dt>Tenir compte du droit</dt><dd>Export et suppression des données en libre-service, comme le demande le RGPD.</dd></div>
+    </dl>
+    </div>
+  </section>
+</div>
+</div>
+<nav class="escales" aria-label="Autres projets"><a href="wargame.html"><span>Projet précédent</span><strong>Universal Wargame</strong></a><a href="../index.html#parcours"><span>Suite du chemin</span><strong>Mon parcours</strong></a></nav>
+</main>
+
+<footer class="arrivee" id="contact">
+  <div class="astre">
+    <i class="depart" data-arret></i>
+    <h2>Une alternance à me proposer ?</h2>
+    <p>Je suis disponible immédiatement, partout en France, jusqu'en septembre 2028.</p>
+    <a class="bouton" href="mailto:aubrunpaul49@gmail.com">M'écrire</a>
+    <p class="liens"><a href="mailto:aubrunpaul49@gmail.com">aubrunpaul49@gmail.com</a><a href="https://www.linkedin.com/in/paul-aubrun-b2a3153b6">LinkedIn</a><a href="https://github.com/BrunBrun24">GitHub</a></p>
+  </div>
+</footer>
+</div>
+<script src="../theme.js"></script>
+<script src="../agrandir.js"></script>
+<script src="../voyage.js"></script>
+</body>
+</html>
