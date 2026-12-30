@@ -44,14 +44,15 @@ document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme
   <dl class="faits">
     <div><dt>Période</dt><dd>Depuis août 2024</dd></div>
     <div><dt>Équipe</dt><dd>Seul</dd></div>
+    <div><dt>Version</dt><dd>2.0.0, décembre 2026</dd></div>
     <div><dt>Licence</dt><dd>MIT</dd></div>
-    <div><dt>Outils</dt><dd>Python, pandas, SQLite, CustomTkinter, Highcharts</dd></div>
-    <div><dt>Liens</dt><dd><a href="https://github.com/BrunBrun24/InsightBank">Code source</a><br><a href="https://github.com/BrunBrun24/InsightBank#-module-banque">Vidéos de démonstration</a></dd></div>
+    <div><dt>Outils</dt><dd>Python, pandas, SQLite, JavaScript, Highcharts</dd></div>
+    <div><dt>Liens</dt><dd><a href="https://github.com/BrunBrun24/InsightBank">Code source</a></dd></div>
   </dl>
   <i class="etoile" data-arret></i>
 </header>
 <div class="histoire feuille">
-<figure class="grande"><img src="../assets/insightbank.webp" width="1594" height="857" alt="Accueil d'InsightBank : comptes, bourse, patrimoine, configuration et informations"><figcaption>L'accueil de l'application de bureau</figcaption></figure>
+<figure class="grande"><img src="../assets/ios-accueil.webp" width="1800" height="1468" alt="Accueil d'InsightBank : épargne du mois, banque, bourse, patrimoine et dernières opérations"><figcaption>L'accueil de la version 2.0.0, avec des données fictives</figcaption></figure>
 <div class="recit">
   <section class="probleme">
     <i class="borne"></i>
@@ -66,14 +67,16 @@ document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme
     <h2>Ce que fait l'application</h2>
     <div class="corps">
     <h3>Banque</h3>
-    <p>Elle lit les relevés de BNP Paribas, ou un format générique pour les autres banques. Chaque opération est rangée dans une catégorie, puis l'application produit un tableau de bord interactif et un bilan Excel.</p>
+    <p>On dépose un relevé, et l'application reconnaît la banque et le compte. Elle lit les fichiers de BNP Paribas, le format OFX des autres banques, ou un modèle Excel à remplir. Chaque opération est rangée dans une catégorie, puis les graphiques montrent où va l'argent.</p>
+    <figure><img src="../assets/ios-banque.webp" width="1800" height="1267" loading="lazy" alt="Graphique des revenus et des dépenses par année"><figcaption>Les revenus et les dépenses de chaque année</figcaption></figure>
     <h3>Bourse</h3>
-    <p>À partir des exports de Trade Republic, elle suit chaque titre, les dividendes et la performance, et compare le portefeuille à un indice au choix. Elle calcule aussi la volatilité, les ratios de Sharpe et de Sortino, et la corrélation entre les titres.</p>
+    <p>À partir des exports de Trade Republic ou d'un fichier OFX, elle suit chaque titre, les dividendes et la performance, et compare le portefeuille à un indice au choix. Elle calcule aussi la volatilité, les ratios de Sharpe et de Sortino, et la corrélation entre les titres.</p>
+    <figure><img src="../assets/ios-bourse.webp" width="1800" height="1513" loading="lazy" alt="Valeur du portefeuille, plus-value, dividendes et courbe depuis 2020"><figcaption>L'évolution du portefeuille</figcaption></figure>
     <h3>Patrimoine</h3>
     <p>Elle réunit comptes et placements dans une seule vue, dans la devise choisie.</p>
-    <h3>Réglages</h3>
-    <p>Les catégories, les règles de classement, la devise et l'indice de comparaison se choisissent dans l'application. Une sauvegarde permet de tout exporter et de tout restaurer.</p>
-    <figure><img src="../assets/insightbank-configuration.webp" width="1594" height="857" loading="lazy" alt="Page Configuration : catégories, automatisation, devise, titres, indice et sauvegarde"><figcaption>La page Configuration</figcaption></figure>
+    <figure><img src="../assets/ios-patrimoine.webp" width="1800" height="1148" loading="lazy" alt="Courbe du patrimoine total depuis 2020"><figcaption>Le patrimoine, tous comptes réunis</figcaption></figure>
+    <h3>Rapports et réglages</h3>
+    <p>Les bilans se téléchargent en page web interactive ou en classeur Excel. Les catégories, les règles de classement, la devise et l'indice de comparaison se choisissent dans l'application. Un mot de passe facultatif chiffre les données et les sauvegardes.</p>
     </div>
   </section>
   <section>
@@ -82,6 +85,7 @@ document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme
     <div class="corps">
     <p>En septembre 2024, ce n'était qu'une série de scripts qui lisaient les PDF de mon courtier et traçaient quelques graphiques.</p>
     <p>J'ai ensuite ajouté les catégories, les rapports Excel et une base SQLite. Fin 2025 et début 2026, j'ai réorganisé le code en modules séparés : lire les fichiers, stocker, calculer, afficher. Cette structure m'a permis d'ajouter le module bourse pendant l'été 2026 sans tout réécrire.</p>
+    <p>Fin décembre 2026, la version 2.0.0 a changé de visage. L'interface est maintenant écrite en HTML, CSS et JavaScript, et les graphiques interactifs s'affichent directement dans l'application. J'en ai profité pour corriger plusieurs calculs de bourse, comme le gain d'une vente partielle.</p>
     </div>
   </section>
   <section>
@@ -93,7 +97,7 @@ document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme
     <h3>Lire des fichiers qui n'ont pas été faits pour ça</h3>
     <p>Chaque établissement a son format, ses exceptions et ses types d'opérations. J'ai isolé la lecture des fichiers du reste, pour qu'un changement de format ne touche qu'un seul endroit.</p>
     <h3>Garder les données chez soi</h3>
-    <p>Les données restent dans une base locale, et les rapports s'ouvrent hors ligne. L'application ne va sur Internet que pour récupérer les cours de bourse.</p>
+    <p>Les données restent dans une base locale, et les rapports s'ouvrent hors ligne. L'application ne va sur Internet que pour récupérer les cours de bourse et les taux de change.</p>
     </div>
   </section>
   <section>

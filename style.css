@@ -96,7 +96,7 @@ figcaption,.note{margin-top:.6rem;color:var(--doux);font-size:1rem;line-height:1
 .vues img{border-radius:1.1rem;object-fit:cover;height:100%}
 .vues a{display:block;border-radius:1.1rem}
 .vues .moitie{flex:1 1 20rem;height:18rem}
-.vues .moitie img{object-position:50% 0}
+.vues .moitie img{object-position:50% 0;border:1px solid var(--trait)}
 .vues .ecran{flex:1 1 30rem;min-width:0;height:25rem}
 .vues .ecran img{object-position:0 0;border:1px solid var(--trait)}
 .vues .tel{flex:0 0 12.5rem;height:25rem}
